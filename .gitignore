@@ -1,0 +1,8 @@
+# Nix
+result
+result-*
+.direnv
+
+# Nginx
+logs/
+*.log
