@@ -1,0 +1,39 @@
+worker_processes 1;
+daemon off;
+error_log /home/ano3/ai/omikuji2025-nginx/logs/error.log;
+pid /home/ano3/ai/omikuji2025-nginx/logs/nginx.pid;
+
+events {
+  worker_connections 1024;
+}
+
+http {
+  include /nix/store/1lzahhm6ih34q8lyhg7hs4isdnqldks2-nginx-1.28.0/conf/mime.types;
+  default_type application/octet-stream;
+
+  access_log /home/ano3/ai/omikuji2025-nginx/logs/access.log;
+  sendfile on;
+  keepalive_timeout 65;
+
+  client_body_temp_path /home/ano3/ai/omikuji2025-nginx/tmp/nginx_client_body;
+  proxy_temp_path /home/ano3/ai/omikuji2025-nginx/tmp/nginx_proxy;
+  fastcgi_temp_path /home/ano3/ai/omikuji2025-nginx/tmp/nginx_fastcgi;
+  uwsgi_temp_path /home/ano3/ai/omikuji2025-nginx/tmp/nginx_uwsgi;
+  scgi_temp_path /home/ano3/ai/omikuji2025-nginx/tmp/nginx_scgi;
+
+  server {
+    listen 3000;
+    server_name localhost;
+
+    # Ignore all paths except /dfa542e8-462a-4882-983b-55f93526f9ed/*
+    location / {
+      return 404;
+    }
+
+    # Serve static files under the specific path
+    location /dfa542e8-462a-4882-983b-55f93526f9ed/ {
+      alias /home/ano3/ai/omikuji2025-nginx/dist/;
+      try_files $uri $uri/ =404;
+    }
+  }
+}
