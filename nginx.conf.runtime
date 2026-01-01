@@ -15,6 +15,9 @@ http {
   sendfile on;
   keepalive_timeout 65;
 
+  # Rate limiting zone: 10MB zone, 1 request per second per IP
+  limit_req_zone $binary_remote_addr zone=ip_limit:10m rate=1r/s;
+
   client_body_temp_path /home/ano3/ai/omikuji2025-nginx/tmp/nginx_client_body;
   proxy_temp_path /home/ano3/ai/omikuji2025-nginx/tmp/nginx_proxy;
   fastcgi_temp_path /home/ano3/ai/omikuji2025-nginx/tmp/nginx_fastcgi;
@@ -32,8 +35,11 @@ http {
 
     # Serve static files under the specific path
     location /dfa542e8-462a-4882-983b-55f93526f9ed/ {
+      # Apply rate limiting: 1 request per second per IP
+      limit_req zone=ip_limit burst=5 nodelay;
+
       alias /home/ano3/ai/omikuji2025-nginx/dist/;
-      try_files $uri $uri/ =404;
+      try_files $uri =404;
     }
   }
 }

@@ -47,7 +47,7 @@
               # Serve static files under the specific path
               location /dfa542e8-462a-4882-983b-55f93526f9ed/ {
                 alias ${toString ./.}/dist/;
-                try_files $uri $uri/ =404;
+                try_files $uri =404;
               }
             }
           }
@@ -112,7 +112,7 @@
                 # Serve static files under the specific path
                 location /dfa542e8-462a-4882-983b-55f93526f9ed/ {
                   alias $PWD/dist/;
-                  try_files \$uri \$uri/ =404;
+                  try_files \$uri =404;
                 }
               }
             }
