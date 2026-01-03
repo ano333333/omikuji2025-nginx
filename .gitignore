@@ -6,3 +6,5 @@ result-*
 # Nginx
 logs/
 *.log
+nginx.conf.runtime
+tmp/
